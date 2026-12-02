@@ -29,7 +29,7 @@
       ansible.builtin.git:
         repo: https://gerrit.wikimedia.org/r/mediawiki/extensions/RSS.git
         dest: "{{ ff_wiki_basedir }}/wwwroot/extensions/RSS"
-        version: REL1_43
+        version: REL1_47
         force: true
         accept_hostkey: true
       notify: Install composer dependencies
@@ -40,7 +40,7 @@
       ansible.builtin.git:
         repo: https://gerrit.wikimedia.org/r/mediawiki/extensions/MsUpload
         dest: "{{ ff_wiki_basedir }}/wwwroot/extensions/MsUpload"
-        version: REL1_43
+        version: REL1_47
         force: true
         accept_hostkey: true
       notify: Install composer dependencies
