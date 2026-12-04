@@ -77,8 +77,9 @@
 
 - name: Install buildbot-worker
   ansible.builtin.pip:
-    name: buildbot-worker
-    version: "{{ buildbot_worker_version }}"
+    name: >-
+      buildbot-worker @
+      https://github.com/buildbot/buildbot/releases/download/v{{ buildbot_worker_version }}/buildbot_worker-{{ buildbot_worker_version }}-py3-none-any.whl
     state: present
     virtualenv: "{{ buildbot_worker_path }}env"
   become: true
