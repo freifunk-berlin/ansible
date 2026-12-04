@@ -69,9 +69,27 @@
 
 - name: Install buildbot in venv
   ansible.builtin.pip:
-    name: buildbot[bundle]
-    version: "{{ buildbot_version }}"
+    name: "{{ item }}"
     virtualenv: /usr/local/src/buildbot/env
+  with_items:
+    - >-
+      buildbot[bundle] @
+      https://github.com/buildbot/buildbot/releases/download/v{{ buildbot_version }}/buildbot-{{ buildbot_version }}-py3-none-any.whl
+    - >-
+      buildbot-www @
+      https://github.com/buildbot/buildbot/releases/download/v{{ buildbot_version }}/buildbot_www-{{ buildbot_version }}-py3-none-any.whl
+    - >-
+      buildbot-worker @
+      https://github.com/buildbot/buildbot/releases/download/v{{ buildbot_version }}/buildbot_worker-{{ buildbot_version }}-py3-none-any.whl
+    - >-
+      buildbot-console-view @
+      https://github.com/buildbot/buildbot/releases/download/v{{ buildbot_version }}/buildbot_console_view-{{ buildbot_version }}-py3-none-any.whl
+    - >-
+      buildbot-grid-view @
+      https://github.com/buildbot/buildbot/releases/download/v{{ buildbot_version }}/buildbot_grid_view-{{ buildbot_version }}-py3-none-any.whl
+    - >-
+      buildbot-waterfall-view @
+      https://github.com/buildbot/buildbot/releases/download/v{{ buildbot_version }}/buildbot_waterfall_view-{{ buildbot_version }}-py3-none-any.whl
   notify:
     - Initialize buildbot
     - Upgrade buildbot database

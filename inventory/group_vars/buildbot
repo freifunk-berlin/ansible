@@ -1,6 +1,6 @@
 ---
 # requires `buildbot upgrade-master` after every update
-buildbot_version: "4.3.0"
+buildbot_version: "4.4.0rc1"
 
 githubClientID: !vault |
   $ANSIBLE_VAULT;1.1;AES256
