@@ -1,5 +1,5 @@
 ---
-buildbot_worker_version: 4.3.0
+buildbot_worker_version: 4.4.0rc1
 
 buildbot_worker_master_fqdn: buildbot.berlin.freifunk.net
 buildbot_worker_master_port: 9989
