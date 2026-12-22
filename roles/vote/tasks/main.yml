@@ -1,0 +1,41 @@
+---
+
+- name: Copy loomio update script
+  ansible.builtin.copy:
+    src: update.sh
+    dest: /etc/freifunk/update.sh
+    mode: "0640"
+    owner: root
+    group: root
+
+- name: Copy loomio backup script
+  ansible.builtin.copy:
+    src: backup.sh
+    dest: /etc/freifunk/backup.sh
+    mode: "0640"
+    owner: root
+    group: root
+
+# This is enabled by default and blocking the
+# SMTP port required for the loomio mail setup
+- name: Disable exim4 service
+  ansible.builtin.service:
+    name: exim4
+    enabled: false
+    state: stopped
+
+- name: Copy loomio config
+  ansible.builtin.template:
+    src: env.j2
+    dest: /etc/freifunk/.env
+    mode: "0640"
+    owner: root
+    group: root
+  notify: Restart and update loomio
+
+# - name: Initialize the database
+#   ansible.builtin.command:
+#     cmd: cd /etc/freifunk/ && docker compose up -d db && docker compose run app rake db:setup
+#     creates: /etc/freifunk/DB_INITIALIZED
+
+# see https://github.com/loomio/loomio/tree/master/deploy

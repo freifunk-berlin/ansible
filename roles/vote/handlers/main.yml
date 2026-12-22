@@ -1,0 +1,5 @@
+---
+- name: Restart and update loomio
+  ansible.builtin.command: /etc/freifunk/update.sh
+  become: true
+  become_user: buildbot
