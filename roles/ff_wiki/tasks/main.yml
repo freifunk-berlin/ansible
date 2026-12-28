@@ -18,7 +18,7 @@
     - "{{ ff_wiki_dev_basedir }}/static/"
     - "{{ ff_wiki_dev_basedir }}/wwwroot/"
 
-# wget -O /tmp/mediawiki.tar.gz https://releases.wikimedia.org/mediawiki/1.43/mediawiki-1.43.9.tar.gz
+# wget -O /tmp/mediawiki.tar.gz https://releases.wikimedia.org/mediawiki/1.47/mediawiki-1.47.2.tar.gz
 # tar xf /tmp/mediawiki.tar.gz -C {{ ff_wiki_basedir }}/wwwroot --strip-components=1
 # chown -R caddy:caddy {{ ff_wiki_basedir }}/wwwroot
 - name: Dev Wiki
@@ -93,7 +93,7 @@
       ansible.builtin.git:
         repo: https://gerrit.wikimedia.org/r/mediawiki/extensions/RSS.git
         dest: "{{ ff_wiki_basedir }}/wwwroot/extensions/RSS"
-        version: REL1_43
+        version: REL1_47
         force: true
         accept_hostkey: true
       notify: Install composer dependencies
@@ -104,7 +104,7 @@
       ansible.builtin.git:
         repo: https://gerrit.wikimedia.org/r/mediawiki/extensions/MsUpload
         dest: "{{ ff_wiki_basedir }}/wwwroot/extensions/MsUpload"
-        version: REL1_43
+        version: REL1_47
         force: true
         accept_hostkey: true
       notify: Install composer dependencies
